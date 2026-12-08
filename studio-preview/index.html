@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="robots" content="noindex, nofollow"/>
+<meta name="theme-color" content="#fff4f8"/>
+<title>드쥬르 콘텐츠 스튜디오 · 검수용 프리뷰 (샘플 데이터)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Gothic+A1:wght@400;500;600;700&family=Nanum+Gothic:wght@400;700&family=JetBrains+Mono:wght@400;500;600&display=swap"/>
+<link rel="stylesheet" href="./styles.css"/>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; }
+  body { -webkit-font-smoothing: antialiased; color: #4a2b3c; background: #fff4f8; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script src="./mock-api.js"></script>
+<script src="./preview-gate.js"></script>
+<script>
+const TWEAK_DEFAULTS = {
+  "brandName": "드쥬르 콘텐츠 스튜디오",
+  "brandSub": "검수용 샘플 프리뷰",
+  "logoText": "D",
+  "logoImage": "",
+  "accent": "#ff5fa8",
+  "background": "pink",
+  "font": "pretendard",
+  "fontSize": 15.5,
+  "columns": 4,
+  "gap": 20,
+  "radius": 10,
+  "sbState": "expanded",
+  "sidebarWidth": 229,
+  "groupMenus": true,
+  "groupLabels": { "collect": "레퍼런스 ", "make": "콘텐츠 ", "etc": "업무관리" },
+  "mobileNav": "tabbar",
+  "cfgRev": 2,
+  "mobileTabs": ["blog", "work", "refdb", "payment", "planner"],
+  "menus": [
+    { "id": "home", "label": "대시보드 홈", "visible": true },
+    { "id": "refs", "label": "SNS 레퍼런스", "visible": true },
+    { "id": "creators", "label": "해외 크리에이터", "visible": true },
+    { "id": "url", "label": "SNS 분석", "visible": true },
+    { "id": "approve", "label": "결재함", "visible": true },
+    { "id": "reels", "label": "릴스 분석", "visible": true },
+    { "id": "carousel", "label": "캐러셀 제작", "visible": true },
+    { "id": "calendar", "label": "일정", "visible": true },
+    { "id": "ranking", "label": "플레이스 키워드", "visible": true },
+    { "id": "blog", "label": "브랜드 블로그", "visible": true },
+    { "id": "brain", "label": "세컨드 브레인", "visible": true },
+    { "id": "work", "label": "업무관리", "visible": true },
+    { "id": "refdb", "label": "레퍼런스", "visible": true },
+    { "id": "appsheet", "label": "고객관리", "visible": true },
+    { "id": "sugarchat", "label": "설탕이 채팅방", "visible": true },
+    { "id": "payment", "label": "고정지출", "visible": true },
+    { "id": "planner", "label": "플래너", "visible": true },
+    { "id": "resource", "label": "리소스", "visible": true },
+    { "id": "ylstudio", "label": "크레인", "visible": true },
+    { "id": "settings", "label": "설정", "visible": true }
+  ],
+  "widgets": [
+    { "id": "w1", "type": "kpi", "visible": true, "span": 4 },
+    { "id": "w2", "type": "recent", "visible": true, "span": 2 },
+    { "id": "w3", "type": "pipeline", "visible": true, "span": 2 },
+    { "id": "w4", "type": "activity", "visible": true, "span": 2 },
+    { "id": "w5", "type": "creators", "visible": true, "span": 2 }
+  ],
+  "gptsBrand": "",
+  "gptsReview": ""
+};
+window.__DJ_DEFAULTS_LOADED = TWEAK_DEFAULTS;
+window.__DJ_DEFAULTS = JSON.parse(JSON.stringify(TWEAK_DEFAULTS));
+try {
+  var allowed = { home:1, refs:1, creators:1, url:1, approve:1, reels:1, carousel:1, calendar:1, ranking:1, blog:1, work:1, refdb:1, appsheet:1, sugarchat:1, payment:1, planner:1, resource:1, brain:1, ylstudio:1, settings:1 };
+  var q = new URLSearchParams(location.search).get('page');
+  ['desktop', 'tablet', 'mobile'].forEach(function (d) {
+    var k = 'dj.page.' + d;
+    if (q && allowed[q]) localStorage.setItem(k, q);
+    else if (!localStorage.getItem(k) || localStorage.getItem(k) === 'notion') localStorage.setItem(k, 'ylstudio');
+  });
+} catch (e) {}
+</script>
+
+<script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" integrity="sha384-DGyLxAyjq0f9SPpVevD6IgztCFlnMF6oW/XQGmfe+IsZ8TqEiDrcHkMLKI6fiB/Z" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" integrity="sha384-gTGxhz21lVGYNMcdJOyq01Edg0jhn/c22nsx0kyqP0TxaV5WVdsSH1fSDUf5YJj1" crossorigin="anonymous"></script>
+<script src="./doc-view.cjs"></script>
+<script src="./data.js"></script>
+<script src="./blog-draft.js"></script>
+<script>
+window.DJ_PREVIEW_GATE(function bootPreview() {
+  var FILES = ['./ui.jsx', './shell.jsx', './home.jsx', './pages-collect.jsx', './pages-make.jsx', './pages-blog.jsx', './yl-studio.jsx', './pages-etc.jsx', './pages-brain-drive.jsx', './pages-brain.jsx', './pages-docs.jsx', './pages-approve.jsx', './pages-calendar.jsx', './app.jsx'];
+  var OPTS = { presets: ['react', 'env'], plugins: ['transform-class-properties', 'transform-object-rest-spread', 'transform-flow-strip-types'] };
+  function hash(t) { var h = 2166136261; for (var i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36) + '.' + t.length; }
+  function cached(f) { try { return JSON.parse(localStorage.getItem('dj_prev_jsx_' + f)); } catch (e) { return null; } }
+  function loadBabel() {
+    return new Promise(function (ok, no) {
+      var s = document.createElement('script');
+      s.src = 'https://unpkg.com/@babel/standalone@7.29.0/babel.min.js';
+      s.integrity = 'sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y'; s.crossOrigin = 'anonymous';
+      s.onload = ok; s.onerror = function () { no(new Error('Babel 로드 실패')); };
+      document.head.appendChild(s);
+    });
+  }
+  Promise.all(FILES.map(function (f) {
+    return fetch(f, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(f + ' ' + r.status); return r.text(); });
+  })).then(function (srcs) {
+    var codes = srcs.map(function (t, i) { var c = cached(FILES[i]); return c && c.h === hash(t) ? c.code : null; });
+    var need = codes.indexOf(null) >= 0 ? loadBabel() : null;
+    return Promise.resolve(need).then(function () {
+      srcs.forEach(function (t, i) {
+        var code = codes[i];
+        if (!code) {
+          code = Babel.transform(t, Object.assign({ filename: FILES[i] }, OPTS)).code;
+          try { localStorage.setItem('dj_prev_jsx_' + FILES[i], JSON.stringify({ h: hash(t), code: code })); } catch (e) {}
+        }
+        var el = document.createElement('script');
+        el.textContent = code + '\n//# sourceURL=' + FILES[i];
+        document.body.appendChild(el);
+      });
+    });
+  }).catch(function (e) {
+    console.error(e);
+    document.body.insertAdjacentHTML('beforeend', '<p style="padding:16px;font:15px sans-serif">화면을 불러오지 못했어요. (' + String(e.message).replace(/</g, '&lt;') + ')</p>');
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="robots" content="noindex, nofollow"/>
+<meta name="theme-color" content="#fff4f8"/>
+<title>영일크레인 업무 · 검수용 프리뷰 (샘플 데이터)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"/>
+<link rel="stylesheet" href="../styles.css"/>
+<style>
+  html, body { margin: 0; min-height: 100%; overflow: auto; }
+  body {
+    -webkit-font-smoothing: antialiased;
+    color: #4a2b3c;
+    background-color: #fff4f8;
+    background-image: radial-gradient(#ff9ac84d 1.5px, transparent 1.5px);
+    background-size: 22px 22px;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  .crane-shell { max-width: 1120px; margin: 0 auto; padding: 20px 16px 56px; }
+  @media (min-width: 860px) { .crane-shell { padding: 28px 28px 64px; } }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script src="../mock-api.js"></script>
+<script src="../preview-gate.js"></script>
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" integrity="sha384-DGyLxAyjq0f9SPpVevD6IgztCFlnMF6oW/XQGmfe+IsZ8TqEiDrcHkMLKI6fiB/Z" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" integrity="sha384-gTGxhz21lVGYNMcdJOyq01Edg0jhn/c22nsx0kyqP0TxaV5WVdsSH1fSDUf5YJj1" crossorigin="anonymous"></script>
+<script>
+window.DJ_PREVIEW_GATE(function bootCranePreview() {
+  var FILE = '../yl-studio.jsx';
+  var OPTS = { presets: ['react', 'env'], plugins: ['transform-class-properties', 'transform-object-rest-spread', 'transform-flow-strip-types'] };
+  function loadBabel() {
+    return new Promise(function (ok, no) {
+      var s = document.createElement('script');
+      s.src = 'https://unpkg.com/@babel/standalone@7.29.0/babel.min.js';
+      s.integrity = 'sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y'; s.crossOrigin = 'anonymous';
+      s.onload = ok; s.onerror = function () { no(new Error('Babel 로드 실패')); };
+      document.head.appendChild(s);
+    });
+  }
+  Promise.all([
+    fetch(FILE, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(FILE + ' ' + r.status); return r.text(); }),
+    loadBabel(),
+  ]).then(function (res) {
+    var code = Babel.transform(res[0], Object.assign({ filename: 'yl-studio.jsx' }, OPTS)).code;
+    var el = document.createElement('script');
+    el.textContent = code + '\n//# sourceURL=yl-studio.jsx';
+    document.body.appendChild(el);
+    var root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(React.createElement('main', { className: 'crane-shell' }, React.createElement(window.YlStudioBoard)));
+  }).catch(function (e) {
+    console.error(e);
+    document.getElementById('root').innerHTML = '<p style="padding:20px;font:15px sans-serif">화면을 불러오지 못했어요.</p>';
+  });
+});
+</script>
+</body>
+</html>
