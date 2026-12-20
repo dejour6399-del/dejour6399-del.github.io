@@ -75,8 +75,10 @@
   </main>
   <script>
     (function () {
-      const hash = decodeURIComponent((location.hash || '').replace(/^#/, '')).trim();
-      const parts = hash.split('_');
+      const rawSearch = decodeURIComponent((location.search || '').replace(/^\?/, '')).replace(/^id=/, '').trim();
+      const rawHash = decodeURIComponent((location.hash || '').replace(/^#/, '')).trim();
+      const raw = rawSearch || rawHash;
+      const parts = raw.split('_');
       const custId = (parts[0] || '').trim();
       const bookingId = (parts[1] || '').trim();
 
