@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>예약 바로가기</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #0b0d10;
+      color: #f3f4f6;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      padding: 20px;
+    }
+    .wrap {
+      width: 100%;
+      max-width: 360px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      min-height: 68px;
+      padding: 0 24px;
+      border-radius: 18px;
+      text-decoration: none;
+      font-size: 18px;
+      font-weight: 700;
+      color: #ffffff;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+    .btn:active { transform: scale(0.98); opacity: 0.9; }
+    .btn-customer {
+      background: #2563eb;
+      box-shadow: 0 10px 24px rgba(37, 99, 235, 0.28);
+    }
+    .btn-booking {
+      background: #1e2330;
+      border: 1px solid #343b4e;
+    }
+    .arrow {
+      font-size: 20px;
+      opacity: 0.85;
+    }
+    .hidden { display: none; }
+    .empty {
+      text-align: center;
+      color: #9ca3af;
+      font-size: 14px;
+      padding: 24px;
+      background: #171a21;
+      border-radius: 16px;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <a id="btnCustomer" class="btn btn-customer hidden" href="#">
+      <span>고객정보</span>
+      <span class="arrow">›</span>
+    </a>
+    <a id="btnBooking" class="btn btn-booking hidden" href="#">
+      <span>네이버예약</span>
+      <span class="arrow">›</span>
+    </a>
+    <div id="emptyMsg" class="empty hidden">연결할 예약 정보가 없습니다.</div>
+  </main>
+  <script>
+    (function () {
+      const hash = decodeURIComponent((location.hash || '').replace(/^#/, '')).trim();
+      const parts = hash.split('_');
+      const custId = (parts[0] || '').trim();
+      const bookingId = (parts[1] || '').trim();
+
+      const btnCustomer = document.getElementById('btnCustomer');
+      const btnBooking = document.getElementById('btnBooking');
+      const emptyMsg = document.getElementById('emptyMsg');
+
+      let shown = 0;
+      if (custId) {
+        btnCustomer.href = 'https://dejour6399-del.github.io/c#' + encodeURIComponent(custId);
+        btnCustomer.classList.remove('hidden');
+        shown++;
+      }
+      if (bookingId) {
+        btnBooking.href = 'https://dejour6399-del.github.io/n#' + encodeURIComponent(bookingId);
+        btnBooking.classList.remove('hidden');
+        shown++;
+      }
+      if (shown === 0) {
+        emptyMsg.classList.remove('hidden');
+      }
+    })();
+  </script>
+</body>
+</html>
